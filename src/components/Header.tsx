@@ -6,6 +6,7 @@ import { authClient } from '@/lib/auth-client'
 import { Button } from './ui/button'
 import { useAuth } from '@/lib/auth-provider'
 import { toast } from 'sonner'
+import { ModeToggle } from './mode-toggle'
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false)
@@ -36,11 +37,14 @@ export default function Header() {
             </Link>
           </h1>
         </div>
-        {isLoggedIn && (
-          <Button variant={'destructive'} onClick={logout}>
-            <LogOut size={24} />
-          </Button>
-        )}
+        <div className="flex items-center gap-4">
+          <ModeToggle />
+          {isLoggedIn && (
+            <Button variant={'destructive'} onClick={logout}>
+              <LogOut size={24} />
+            </Button>
+          )}
+        </div>
       </header>
 
       <aside

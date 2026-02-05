@@ -11,6 +11,7 @@ import './styles.css'
 import reportWebVitals from './reportWebVitals.ts'
 import { AuthProvider } from './lib/auth-provider.tsx'
 import { Toaster } from './components/ui/sonner.tsx'
+import { ThemeProvider } from './components/theme-provider.tsx'
 
 // Create a new router instance
 
@@ -40,10 +41,12 @@ function InnerApp() {
 
 function App() {
   return (
-    <AuthProvider>
-      <InnerApp />
-      <Toaster richColors />
-    </AuthProvider>
+    <ThemeProvider defaultTheme="system" storageKey="vite-ui-theme">
+      <AuthProvider>
+        <InnerApp />
+        <Toaster richColors />
+      </AuthProvider>
+    </ThemeProvider>
   )
 }
 
