@@ -25,8 +25,8 @@ function RouteComponent() {
         password,
       })
 
-      // router.invalidate()
-      // router.navigate({ to: '/streams' })
+      router.invalidate()
+      router.navigate({ to: '/streams' })
     } catch (err) {
       setError('Invalid email or password')
       console.error('Signin failed:', err)
