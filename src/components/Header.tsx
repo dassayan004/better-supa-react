@@ -1,35 +1,46 @@
 import { Link } from '@tanstack/react-router'
 
 import { useState } from 'react'
-import { Home, Menu, Network, UserCircle, X } from 'lucide-react'
+import { Home, LogOut, Menu, Network, User, X } from 'lucide-react'
 import { authClient } from '@/lib/auth-client'
 import { Button } from './ui/button'
+import { useAuth } from '@/lib/auth-provider'
+import { toast } from 'sonner'
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false)
-
+  const isLoggedIn = useAuth().isLoggedIn()
+  function logout() {
+    authClient.signOut().then(() => {
+      toast.success('Logged out successfully!')
+    })
+  }
   return (
     <>
-      <header className="p-4 flex items-center bg-gray-800 text-white shadow-lg">
-        <button
-          onClick={() => setIsOpen(true)}
-          className="p-2 hover:bg-gray-700 rounded-lg transition-colors"
-          aria-label="Open menu"
-        >
-          <Menu size={24} />
-        </button>
-        <h1 className="ml-4 text-xl font-semibold">
-          <Link to="/">
-            <img
-              src="/tanstack-word-logo-white.svg"
-              alt="TanStack Logo"
-              className="h-10"
-            />
-          </Link>
-        </h1>
-        <Button onClick={() => authClient.signOut()}>
-          <UserCircle size={24} />
-        </Button>
+      <header className="p-4 flex items-center justify-between bg-gray-800 text-white shadow-lg">
+        <div className="flex items-center">
+          <button
+            onClick={() => setIsOpen(true)}
+            className="p-2 hover:bg-gray-700 rounded-lg transition-colors"
+            aria-label="Open menu"
+          >
+            <Menu size={24} />
+          </button>
+          <h1 className="ml-4 text-xl font-semibold">
+            <Link to="/">
+              <img
+                src="/tanstack-word-logo-white.svg"
+                alt="TanStack Logo"
+                className="h-10"
+              />
+            </Link>
+          </h1>
+        </div>
+        {isLoggedIn && (
+          <Button variant={'destructive'} onClick={logout}>
+            <LogOut size={24} />
+          </Button>
+        )}
       </header>
 
       <aside
@@ -75,6 +86,18 @@ export default function Header() {
           >
             <Network size={20} />
             <span className="font-medium">streams Query</span>
+          </Link>
+          <Link
+            to="/profile"
+            onClick={() => setIsOpen(false)}
+            className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-800 transition-colors mb-2"
+            activeProps={{
+              className:
+                'flex items-center gap-3 p-3 rounded-lg bg-cyan-600 hover:bg-cyan-700 transition-colors mb-2',
+            }}
+          >
+            <User size={20} />
+            <span className="font-medium">Profile</span>
           </Link>
 
           {/* Demo Links End */}

@@ -14,6 +14,7 @@ import { Route as AppRouteRouteImport } from './routes/_app/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthSigninRouteImport } from './routes/_auth/signin'
 import { Route as AppStreamsIndexRouteImport } from './routes/_app/streams/index'
+import { Route as AppProfileIndexRouteImport } from './routes/_app/profile/index'
 
 const AuthRouteRoute = AuthRouteRouteImport.update({
   id: '/_auth',
@@ -38,15 +39,22 @@ const AppStreamsIndexRoute = AppStreamsIndexRouteImport.update({
   path: '/streams/',
   getParentRoute: () => AppRouteRoute,
 } as any)
+const AppProfileIndexRoute = AppProfileIndexRouteImport.update({
+  id: '/profile/',
+  path: '/profile/',
+  getParentRoute: () => AppRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/signin': typeof AuthSigninRoute
+  '/profile/': typeof AppProfileIndexRoute
   '/streams/': typeof AppStreamsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/signin': typeof AuthSigninRoute
+  '/profile': typeof AppProfileIndexRoute
   '/streams': typeof AppStreamsIndexRoute
 }
 export interface FileRoutesById {
@@ -55,14 +63,22 @@ export interface FileRoutesById {
   '/_app': typeof AppRouteRouteWithChildren
   '/_auth': typeof AuthRouteRouteWithChildren
   '/_auth/signin': typeof AuthSigninRoute
+  '/_app/profile/': typeof AppProfileIndexRoute
   '/_app/streams/': typeof AppStreamsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/signin' | '/streams/'
+  fullPaths: '/' | '/signin' | '/profile/' | '/streams/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/signin' | '/streams'
-  id: '__root__' | '/' | '/_app' | '/_auth' | '/_auth/signin' | '/_app/streams/'
+  to: '/' | '/signin' | '/profile' | '/streams'
+  id:
+    | '__root__'
+    | '/'
+    | '/_app'
+    | '/_auth'
+    | '/_auth/signin'
+    | '/_app/profile/'
+    | '/_app/streams/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -108,14 +124,23 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppStreamsIndexRouteImport
       parentRoute: typeof AppRouteRoute
     }
+    '/_app/profile/': {
+      id: '/_app/profile/'
+      path: '/profile'
+      fullPath: '/profile/'
+      preLoaderRoute: typeof AppProfileIndexRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
   }
 }
 
 interface AppRouteRouteChildren {
+  AppProfileIndexRoute: typeof AppProfileIndexRoute
   AppStreamsIndexRoute: typeof AppStreamsIndexRoute
 }
 
 const AppRouteRouteChildren: AppRouteRouteChildren = {
+  AppProfileIndexRoute: AppProfileIndexRoute,
   AppStreamsIndexRoute: AppStreamsIndexRoute,
 }
 

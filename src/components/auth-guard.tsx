@@ -10,7 +10,7 @@ const AuthGuard: React.FC<AuthGuardProps> = ({ children }) => {
   const isLogged = isLoggedIn()
   useEffect(() => {
     if (isLogged) {
-      router.navigate({ to: '/streams' }) // redirect logged-in users to stream
+      router.navigate({ to: '/' }) // redirect logged-in users to stream
     } else {
       router.navigate({ to: '/signin' }) // redirect non-logged-in users to signin
     }

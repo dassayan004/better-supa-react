@@ -9,7 +9,8 @@ import { routeTree } from './routeTree.gen'
 
 import './styles.css'
 import reportWebVitals from './reportWebVitals.ts'
-import { AuthProvider, useAuth } from './lib/auth-provider.tsx'
+import { AuthProvider } from './lib/auth-provider.tsx'
+import { Toaster } from './components/ui/sonner.tsx'
 
 // Create a new router instance
 
@@ -18,7 +19,7 @@ const router = createRouter({
   routeTree,
   context: {
     ...TanStackQueryProviderContext,
-    auth: undefined!,
+    // auth: undefined!,
   },
   defaultPreload: 'intent',
   scrollRestoration: true,
@@ -34,14 +35,14 @@ declare module '@tanstack/react-router' {
 }
 
 function InnerApp() {
-  const auth = useAuth()
-  return <RouterProvider router={router} context={{ auth }} />
+  return <RouterProvider router={router} />
 }
 
 function App() {
   return (
     <AuthProvider>
       <InnerApp />
+      <Toaster richColors />
     </AuthProvider>
   )
 }
