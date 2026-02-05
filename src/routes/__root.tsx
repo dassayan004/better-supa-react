@@ -15,6 +15,13 @@ interface MyRouterContext {
 }
 
 export const Route = createRootRouteWithContext<MyRouterContext>()({
+  // beforeLoad({ context }) {
+  //   const { isLoggedIn, session } = context.auth
+  //   return {
+  //     isLoggedIn: isLoggedIn(),
+  //     session,
+  //   }
+  // },
   component: () => (
     <>
       <Header />

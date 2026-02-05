@@ -1,5 +1,5 @@
 import { authClient } from '@/lib/auth-client'
-import { createFileRoute, Link, useRouter } from '@tanstack/react-router'
+import { createFileRoute, useRouter } from '@tanstack/react-router'
 import { CircleX, KeyRound, Mail } from 'lucide-react'
 import { useState } from 'react'
 
@@ -25,7 +25,8 @@ function RouteComponent() {
         password,
       })
 
-      router.navigate({ to: '/streams' })
+      // router.invalidate()
+      // router.navigate({ to: '/streams' })
     } catch (err) {
       setError('Invalid email or password')
       console.error('Signin failed:', err)

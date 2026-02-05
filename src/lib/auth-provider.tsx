@@ -5,16 +5,17 @@ import { authClient } from '../lib/auth-client'
 
 export interface AuthContextType {
   session: ReturnType<typeof authClient.useSession>['data']
-  isLoading: boolean
+  isLoggedIn: () => boolean
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const { data: session, isPending: isLoading } = authClient.useSession()
+  const { data: session } = authClient.useSession()
+  const isLoggedIn = () => session !== null
 
   return (
-    <AuthContext.Provider value={{ session, isLoading }}>
+    <AuthContext.Provider value={{ session, isLoggedIn }}>
       {children}
     </AuthContext.Provider>
   )
